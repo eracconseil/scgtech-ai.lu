@@ -23,19 +23,9 @@ html{scroll-behavior:smooth}
 body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--text);overflow-x:hidden;background:var(--white)}
 
 /* LOADER */
-#loader{position:fixed;inset:0;background:var(--navy);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
-#loader.hide{opacity:0;visibility:hidden}
-.loader-logo{font-size:2rem;font-weight:900;color:var(--white);letter-spacing:1px;margin-bottom:8px;animation:pulse 1s ease-in-out infinite}
-.loader-sub{font-size:.7rem;color:var(--gold);letter-spacing:3px;text-transform:uppercase;margin-bottom:40px}
-.loader-bar-wrap{width:200px;height:2px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
-.loader-bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:2px;transition:width .05s linear}
 @keyframes pulse{0%,100%{opacity:.7}50%{opacity:1}}
 
 /* CURSOR */
-.cur{width:10px;height:10px;background:var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transition:transform .12s,background .2s;transform:translate(-50%,-50%)}
-.cur-ring{width:32px;height:32px;border:1.5px solid rgba(37,99,235,.5);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .2s,height .2s,border-color .2s}
-.cur.hov{transform:translate(-50%,-50%) scale(2.5);background:var(--gold)}
-.cur-ring.hov{width:48px;height:48px;border-color:rgba(201,168,76,.6)}
 
 /* LANG SWITCHER */
 .lang-switch{display:flex;gap:4px;align-items:center}
@@ -61,19 +51,11 @@ nav{max-width:1200px;margin:0 auto;padding:0 40px;display:flex;justify-content:s
 
 /* HERO */
 .hero{min-height:100vh;background:var(--navy);position:relative;display:flex;align-items:center;overflow:hidden}
-canvas#ptc{position:absolute;inset:0}
-.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(37,99,235,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.04) 1px,transparent 1px);background-size:64px 64px;animation:gridDrift 25s linear infinite}
-@keyframes gridDrift{to{transform:translateY(64px)}}
-.hero-orb1{position:absolute;width:700px;height:700px;background:radial-gradient(circle,rgba(37,99,235,.18) 0%,transparent 65%);top:-200px;right:-150px;animation:orbFloat 7s ease-in-out infinite}
-.hero-orb2{position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(201,168,76,.08) 0%,transparent 65%);bottom:-100px;left:50px;animation:orbFloat 9s ease-in-out infinite reverse}
-@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(20px,-30px) scale(1.05)}}
 .hero-inner{max-width:1200px;margin:0 auto;padding:0 40px;position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;width:100%}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.3);color:var(--gold);padding:7px 16px;border-radius:30px;font-size:.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:1.5rem}
-.badge-dot{width:6px;height:6px;background:var(--gold);border-radius:50%;animation:blink 1.5s infinite}
+.hero-kicker{color:var(--gold);font-size:.9rem;font-weight:600;letter-spacing:.3px;margin-bottom:1.25rem}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
 .hero h1{font-size:3rem;font-weight:900;color:var(--white);line-height:1.15;margin-bottom:1.2rem;letter-spacing:-.5px}
-.typed-text{color:transparent;background:linear-gradient(135deg,var(--accent2),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.typed-cursor{color:var(--gold);animation:blink 1s infinite;font-weight:300}
+.typed-text{color:var(--accent2)}
 .hero-sub{font-size:1rem;color:rgba(255,255,255,.65);margin-bottom:1.5rem;line-height:1.8;max-width:460px}
 .hero-intro{background:rgba(255,255,255,.04);border-left:2px solid var(--gold);padding:14px 18px;border-radius:0 8px 8px 0;margin-bottom:2rem;font-size:.86rem;color:rgba(255,255,255,.68);line-height:1.8;max-width:480px}
 .hero-btns{display:flex;gap:12px;flex-wrap:wrap}
@@ -89,11 +71,6 @@ canvas#ptc{position:absolute;inset:0}
 .hc-ico{font-size:1.3rem;min-width:28px;text-align:center}
 .hc-t{font-weight:700;color:var(--white);font-size:.87rem;margin-bottom:2px}
 .hc-d{font-size:.75rem;color:rgba(255,255,255,.45);line-height:1.4}
-.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.25);font-size:.68rem;letter-spacing:1.5px;text-transform:uppercase;z-index:2;cursor:pointer;transition:color .3s}
-.hero-scroll:hover{color:rgba(255,255,255,.5)}
-.scroll-mouse{width:22px;height:36px;border:1.5px solid rgba(255,255,255,.2);border-radius:20px;position:relative}
-.scroll-dot{width:4px;height:4px;background:rgba(255,255,255,.4);border-radius:50%;position:absolute;top:8px;left:50%;transform:translateX(-50%);animation:scrollDot 2s ease-in-out infinite}
-@keyframes scrollDot{0%{opacity:1;transform:translateX(-50%) translateY(0)}100%{opacity:0;transform:translateX(-50%) translateY(14px)}}
 
 /* COUNTERS */
 .counters{background:linear-gradient(135deg,var(--navy),var(--blue));padding:56px 40px}
@@ -120,7 +97,7 @@ section{padding:90px 40px}
 .pc:hover .pc-line{transform:scaleX(1)}
 .pc:hover{transform:translateY(-6px);box-shadow:0 20px 48px rgba(15,31,61,.1)}
 .pc-ico{font-size:1.9rem;margin-bottom:14px;display:block;transition:transform .3s}
-.pc:hover .pc-ico{transform:scale(1.18) rotate(-5deg)}
+.pc:hover .pc-ico{transform:translateY(-2px)}
 .pc h3{font-size:.95rem;font-weight:800;color:var(--navy);margin-bottom:7px}
 .pc p{font-size:.84rem;color:var(--muted);line-height:1.65;margin-bottom:12px}
 .pc-sol{font-size:.79rem;font-weight:700;color:var(--accent)}
@@ -183,7 +160,7 @@ section{padding:90px 40px}
 .wc:hover::after{opacity:1}
 .wc:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(15,31,61,.08);border-color:rgba(37,99,235,.2)}
 .wc-ico{font-size:1.9rem;margin-bottom:13px;display:block;transition:transform .3s;position:relative;z-index:1}
-.wc:hover .wc-ico{transform:scale(1.2) rotate(-6deg)}
+.wc:hover .wc-ico{transform:translateY(-2px)}
 .wc h3{font-size:.93rem;font-weight:800;color:var(--navy);margin-bottom:7px;position:relative;z-index:1}
 .wc p{font-size:.83rem;color:var(--muted);line-height:1.65;position:relative;z-index:1}
 
@@ -289,17 +266,6 @@ footer{background:#050d1a;color:rgba(255,255,255,.45);padding:60px 40px 28px}
 </head>
 <body>
 
-<!-- LOADER -->
-<div id="loader">
-  <div class="loader-logo">SCG Tech AI</div>
-  <div class="loader-sub">Cabinet BPM & Intelligence Artificielle</div>
-  <div class="loader-bar-wrap"><div class="loader-bar" id="lbar"></div></div>
-</div>
-
-<!-- CURSOR -->
-<div class="cur" id="cur"></div>
-<div class="cur-ring" id="curRing"></div>
-
 <!-- HEADER -->
 <header id="hdr">
   <nav>
@@ -327,14 +293,10 @@ footer{background:#050d1a;color:rgba(255,255,255,.45);padding:60px 40px 28px}
 
 <!-- HERO -->
 <section class="hero" id="accueil">
-  <canvas id="ptc"></canvas>
-  <div class="hero-grid"></div>
-  <div class="hero-orb1"></div>
-  <div class="hero-orb2"></div>
   <div class="hero-inner">
     <div>
-      <div class="hero-badge"><span class="badge-dot"></span><span data-fr="Luxembourg · BPM · IA" data-en="Luxembourg · BPM · AI">Luxembourg · BPM · IA</span></div>
-      <h1><span data-fr="Automatisez vos" data-en="Automate your">Automatisez vos</span><br><span class="typed-text" id="typedTxt"></span><span class="typed-cursor">|</span></h1>
+      <p class="hero-kicker" data-fr="Luxembourg · Processus métier et IA" data-en="Luxembourg · Business processes and AI">Luxembourg · Processus métier et IA</p>
+      <h1><span data-fr="Automatisez vos" data-en="Automate your">Automatisez vos</span><br><span class="typed-text" data-fr="processus métier" data-en="business processes">processus métier</span></h1>
       <p class="hero-sub" data-fr="Moins de saisie et de tâches répétitives, des processus clairs, puis l'IA là où elle fait vraiment gagner du temps." data-en="Less data entry and repetitive work, clear processes, then AI where it genuinely saves time.">Moins de saisie et de tâches répétitives, des processus clairs, puis l'IA là où elle fait vraiment gagner du temps.</p>
       <div class="hero-intro" data-fr="Chez SCG Tech AI, nous aidons les PME et organisations luxembourgeoises à moderniser leurs processus métier grâce à une approche combinant analyse métier, optimisation BPM et intelligence artificielle. Notre objectif : des gains mesurables, réalistes et durables." data-en="At SCG Tech AI, we help Luxembourg SMEs and organisations modernise their business processes through an approach combining business analysis, BPM optimisation and artificial intelligence. Our goal: measurable, realistic and lasting gains.">Chez SCG Tech AI, nous aidons les PME et organisations luxembourgeoises à moderniser leurs processus métier grâce à une approche combinant analyse métier, optimisation BPM et intelligence artificielle. Notre objectif : des gains mesurables, réalistes et durables.</div>
       <div class="hero-btns">
@@ -350,10 +312,6 @@ footer{background:#050d1a;color:rgba(255,255,255,.45);padding:60px 40px 28px}
       <div class="hc"><div class="hc-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><div><div class="hc-t" data-fr="Optimiser la relation client" data-en="Optimise customer relations">Optimiser la relation client</div><div class="hc-d" data-fr="Réponses plus rapides, suivi automatisé, satisfaction renforcée." data-en="Faster responses, automated follow-up, improved satisfaction.">Réponses plus rapides, suivi automatisé, satisfaction renforcée.</div></div></div>
       <div class="hc"><div class="hc-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></svg></div><div><div class="hc-t" data-fr="Accélérer la prise de décision" data-en="Accelerate decision-making">Accélérer la prise de décision</div><div class="hc-d" data-fr="Tableaux de bord IA, synthèses automatiques, alertes intelligentes." data-en="AI dashboards, automatic summaries, smart alerts.">Tableaux de bord IA, synthèses automatiques, alertes intelligentes.</div></div></div>
     </div>
-  </div>
-  <div class="hero-scroll" onclick="document.getElementById('counters').scrollIntoView({behavior:'smooth'})">
-    <div class="scroll-mouse"><div class="scroll-dot"></div></div>
-    <span data-fr="Découvrir" data-en="Discover">Découvrir</span>
   </div>
 </section>
 
@@ -646,10 +604,6 @@ footer{background:#050d1a;color:rgba(255,255,255,.45);padding:60px 40px 28px}
 <script>
 // ── LANGUE ──────────────────────────────────────────────
 let lang='fr';
-const phrasesLang={
-  fr:['processus métier','workflows internes','tâches répétitives','relation client','prises de décision'],
-  en:['business processes','internal workflows','repetitive tasks','customer relations','decision-making']
-};
 
 function applyLang(l){
   lang=l;
@@ -671,13 +625,6 @@ function applyLang(l){
     el.placeholder=el.dataset[l==='fr'?'frPlaceholder':'enPlaceholder']||el.dataset.frPlaceholder;
   });
 
-  // Relancer le typer avec les bonnes phrases
-  typedPhrases=phrasesLang[l];
-  pi=0;ci=0;del=false;
-  if(typedEl) typedEl.textContent='';
-  clearTimeout(typeTimer);
-  typeTimer=setTimeout(type,400);
-
   // Titre page
   document.title=l==='fr'
     ?"SCG Tech AI — L'IA au service de vos processus métier | Luxembourg"
@@ -687,52 +634,8 @@ function applyLang(l){
 document.getElementById('btnFR').addEventListener('click',()=>applyLang('fr'));
 document.getElementById('btnEN').addEventListener('click',()=>applyLang('en'));
 
-// ── LOADER ───────────────────────────────────────────────
-const lbar=document.getElementById('lbar'),loader=document.getElementById('loader');
-let prog=0;
-const lt=setInterval(()=>{
-  prog+=Math.random()*4+2;lbar.style.width=Math.min(prog,95)+'%';
-  if(prog>=95){clearInterval(lt);setTimeout(()=>{lbar.style.width='100%';setTimeout(()=>loader.classList.add('hide'),400)},300)}
-},60);
-
-// ── CURSOR ───────────────────────────────────────────────
-const cur=document.getElementById('cur'),ring=document.getElementById('curRing');
-let mx=window.innerWidth/2,my=window.innerHeight/2,rx=mx,ry=my;
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
-(function animR(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=Math.round(rx)+'px';ring.style.top=Math.round(ry)+'px';requestAnimationFrame(animR)})();
-document.querySelectorAll('a,button,.hc,.pc,.ofc,.wc,.cc,.stp').forEach(el=>{
-  el.addEventListener('mouseenter',()=>{cur.classList.add('hov');ring.classList.add('hov')});
-  el.addEventListener('mouseleave',()=>{cur.classList.remove('hov');ring.classList.remove('hov')});
-});
-
-// ── PARTICLES ────────────────────────────────────────────
-const cv=document.getElementById('ptc'),ctx=cv.getContext('2d');
-let W,H,pts=[];
-const resize=()=>{W=cv.width=window.innerWidth;const hero=document.getElementById('accueil');H=cv.height=hero?hero.offsetHeight:window.innerHeight;};
-resize();window.addEventListener('resize',()=>{resize();initP();},{passive:true});
-const initP=()=>{pts=[];for(let i=0;i<90;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.4+.4,pulse:Math.random()*Math.PI*2})};
-initP();
-(function draw(){
-  ctx.clearRect(0,0,W,H);
-  pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.pulse+=.015;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;const a=.4+.3*Math.sin(p.pulse);ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(100,160,255,${a.toFixed(2)})`;ctx.fill();});
-  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<110){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle=`rgba(100,160,255,${(0.12*(1-d/110)).toFixed(3)})`;ctx.lineWidth=.5;ctx.stroke();}}
-  requestAnimationFrame(draw);
-})();
-
 // ── HEADER ───────────────────────────────────────────────
 window.addEventListener('scroll',()=>{document.getElementById('hdr').classList.toggle('scrolled',scrollY>60);},{passive:true});
-
-// ── TYPING ───────────────────────────────────────────────
-let typedPhrases=phrasesLang.fr,pi=0,ci=0,del=false,typeTimer=null;
-const typedEl=document.getElementById('typedTxt');
-function type(){
-  if(!typedEl)return;
-  const w=typedPhrases[pi];
-  if(!del){typedEl.textContent=w.slice(0,ci+1);ci++;if(ci===w.length){del=true;typeTimer=setTimeout(type,2200);return;}}
-  else{typedEl.textContent=w.slice(0,ci-1);ci--;if(ci===0){del=false;pi=(pi+1)%typedPhrases.length;}}
-  typeTimer=setTimeout(type,del?45:90);
-}
-typeTimer=setTimeout(type,1200);
 
 // ── SCROLL REVEAL ────────────────────────────────────────
 const obs=new IntersectionObserver(entries=>{
@@ -768,10 +671,6 @@ if(cEl){new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecti
 // Fix propre :
 const cObs2=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){animateCounters(e.target);cObs2.unobserve(e.target);}});},{threshold:0.2});
 if(cEl)cObs2.observe(cEl);
-
-// ── PARALLAX ─────────────────────────────────────────────
-const orb1=document.querySelector('.hero-orb1'),orb2=document.querySelector('.hero-orb2');
-window.addEventListener('scroll',()=>{const s=scrollY;if(orb1)orb1.style.transform=`translateY(${s*.15}px)`;if(orb2)orb2.style.transform=`translateY(${-s*.1}px)`;},{passive:true});
 
 // ── CHIPS ────────────────────────────────────────────────
 let selectedDept='';
